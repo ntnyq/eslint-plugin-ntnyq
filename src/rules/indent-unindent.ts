@@ -35,7 +35,7 @@ function unindent(value: string) {
       return minimum
     }
 
-    const indent = line.match(/^\s*/u)?.[0].length
+    const indent = /^\s*/u.exec(line)?.[0].length
 
     return indent === undefined ? minimum : Math.min(minimum, indent)
   }, Number.POSITIVE_INFINITY)
@@ -127,8 +127,7 @@ export default createESLintRule<Options, MessageIds>({
           column: 0,
         })
         const baseIndent =
-          context.sourceCode.text.slice(lineStartIndex).match(/^\s*/u)?.[0] ??
-          ''
+          /^\s*/u.exec(context.sourceCode.text.slice(lineStartIndex))?.[0] ?? ''
         const targetIndent = `${baseIndent}${' '.repeat(indent)}`
         const content = unindent(value)
           .split('\n')

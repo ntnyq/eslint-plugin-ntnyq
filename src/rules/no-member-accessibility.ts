@@ -64,9 +64,9 @@ export default createESLintRule<Options, MessageIds>({
           }
 
           const trailingWhitespaceLength =
-            sourceCode.text
-              .slice(accessibilityToken.range[1])
-              .match(/^[\t ]+/u)?.[0].length ?? 0
+            /^[\t ]+/u.exec(
+              sourceCode.text.slice(accessibilityToken.range[1]),
+            )?.[0].length ?? 0
 
           return fixer.removeRange([
             accessibilityToken.range[0],

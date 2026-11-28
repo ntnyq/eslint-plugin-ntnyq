@@ -303,7 +303,7 @@ export default createESLintRule<Options, MessageIds>({
 
     const sourceCode = context.sourceCode
     const newline =
-      sourceCode.text.match(/\r\n|[\n\r\u{2028}\u{2029}]/u)?.[0] ?? '\n'
+      /\r\n|[\n\r\u{2028}\u{2029}]/u.exec(sourceCode.text)?.[0] ?? '\n'
     // Vue exposes document services in addition to TypeScript's parser services.
     const services = sourceCode.parserServices as
       | { getDocumentFragment?: () => AST.VDocumentFragment | null }

@@ -37,8 +37,8 @@ pnpm add eslint-plugin-ntnyq -D
 Config in `eslint.config.mjs`
 
 ```js
-import { defineConfig } from 'eslint/config'
 import pluginNtnyq from 'eslint-plugin-ntnyq'
+import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
   // other configs

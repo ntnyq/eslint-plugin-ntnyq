@@ -174,7 +174,7 @@ export function getMethodReplacement(
     firstExpressionToken.range[0],
     value.range[1],
   )
-  const linebreak = textBeforeExpression.match(/\r\n|[\n\r]/u)?.[0]
+  const linebreak = /\r\n|[\n\r]/u.exec(textBeforeExpression)?.[0]
 
   if (!linebreak) {
     return `${methodPrefix}${normalizedParameterText} {${

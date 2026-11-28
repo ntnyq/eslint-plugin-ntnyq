@@ -3,7 +3,9 @@
 import { defineESLintConfig } from '@ntnyq/eslint-config'
 
 export default defineESLintConfig({
-  ignores: ['tests/fixtures/**'],
+  ignores: ['tests/fixtures/**', 'docs/rules/**/*.md'],
+  oxfmt: true,
+  prettier: false,
   svgo: true,
   eslintPlugin: {
     overrides: {
